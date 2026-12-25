@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizArena · Play</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Quiz<span>Arena</span></h1>
+
+    <section class="screen" id="connecting">
+      <div class="card"><div class="spinner"></div><h2>Connecting…</h2></div>
+    </section>
+
+    <section class="screen hidden" id="waiting">
+      <div class="card">
+        <h2 id="hello"></h2>
+        <p>Look at the host screen. The game starts soon!</p>
+        <p><span id="player-count">0</span> players in the room</p>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="loading">
+      <div class="card"><div class="spinner"></div><h2>Get ready…</h2></div>
+    </section>
+
+    <section class="screen hidden" id="question">
+      <div class="card">
+        <p>Question <span id="q-number"></span></p>
+        <div class="timer" id="timer"></div>
+        <div class="question" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="answered">
+      <div class="card"><div class="spinner"></div><h2>Answer locked in!</h2><p>Waiting for the others…</p></div>
+    </section>
+
+    <section class="screen hidden" id="reveal">
+      <div class="card">
+        <div class="big" id="result"></div>
+        <h2 id="gained"></h2>
+        <p id="rank"></p>
+        <p class="bad" id="knocked"></p>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="out">
+      <div class="card">
+        <div class="big bad">Knocked out</div>
+        <p>You're spectating now. Keep watching the host screen to see who wins!</p>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="over">
+      <div class="card">
+        <p>Game over! You finished</p>
+        <div class="big accent" id="final-rank"></div>
+        <h2 id="final-score"></h2>
+        <ol class="board" id="final-board"></ol>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="error">
+      <div class="card">
+        <h2 class="bad" id="error-msg"></h2>
+        <button onclick="location.reload()">Try again</button>
+        <button onclick="location.href='/'">Back to home</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/play.js"></script>
+</body>
+</html>

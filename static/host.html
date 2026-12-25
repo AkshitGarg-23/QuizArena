@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizArena · Host</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Quiz<span>Arena</span></h1>
+
+    <!-- Lobby: show the code + QR and wait for players -->
+    <section class="screen" id="lobby">
+      <div class="card">
+        <p>Join on your phone with code</p>
+        <p class="code" id="room-code"></p>
+        <div id="qr"></div>
+        <p id="join-url"></p>
+      </div>
+      <div class="card">
+        <h2><span id="player-count">0</span> players joined</h2>
+        <div class="chips" id="players"></div>
+      </div>
+      <div class="card">
+        <h2>Game settings</h2>
+        <input id="topic" placeholder="Quiz topic, e.g. Cricket, 90s Bollywood, Python" maxlength="60">
+        <select id="count">
+          <option value="5">5 questions</option>
+          <option value="8" selected>8 questions</option>
+          <option value="10">10 questions</option>
+          <option value="15">15 questions</option>
+        </select>
+        <select id="mode">
+          <option value="classic">Classic: highest score wins</option>
+          <option value="tournament">Tournament: bottom half knocked out each round</option>
+        </select>
+        <button id="start-btn" disabled>Start game</button>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="loading">
+      <div class="card">
+        <div class="spinner"></div>
+        <h2>AI is writing questions about <span class="accent" id="loading-topic"></span>…</h2>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="question">
+      <div class="card">
+        <p>Question <span id="q-number"></span> · <span id="answered">0</span> answered</p>
+        <div class="timer" id="timer"></div>
+        <div class="question" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="reveal">
+      <div class="card">
+        <div class="question" id="r-text"></div>
+        <div class="options" id="r-options"></div>
+        <p class="bad" id="knocked"></p>
+      </div>
+      <div class="card">
+        <h2>Leaderboard</h2>
+        <ol class="board" id="r-board"></ol>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="over">
+      <div class="card">
+        <p>🏆 Champion</p>
+        <div class="big accent" id="winner"></div>
+        <ol class="board" id="final-board"></ol>
+        <button id="again-btn">Play again</button>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="error">
+      <div class="card">
+        <h2 class="bad" id="error-msg"></h2>
+        <button onclick="location.href='/'">Back to home</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/static/common.js"></script>
+  <script src="/static/host.js"></script>
+</body>
+</html>

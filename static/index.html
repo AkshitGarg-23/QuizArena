@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizArena</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Quiz<span>Arena</span></h1>
+    <p>AI-powered quiz battles for your team. Grab your phone and play!</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Join a game</h2>
+        <form action="/play" method="get">
+          <input name="code" id="code" placeholder="Room code" maxlength="4" required autocomplete="off"
+                 style="text-transform: uppercase">
+          <input name="name" id="name" placeholder="Your name" maxlength="20" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Host a game</h2>
+        <p>Open this on a laptop or TV so everyone can see the questions and the leaderboard.</p>
+        <button id="host-btn">Create a room</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 Hall of Fame</h2>
+      <ol class="board" id="fame"></ol>
+      <p id="fame-empty">No games played yet. Be the first champion!</p>
+    </div>
+  </main>
+
+  <script src="/static/common.js"></script>
+  <script>
+    // Scanning the host's QR code opens /?code=ABCD, so the code is pre-filled.
+    const code = new URLSearchParams(location.search).get("code");
+    if (code) {
+      $("code").value = code;
+      $("name").focus();
+    }
+
+    $("host-btn").onclick = async () => {
+      const response = await fetch("/api/rooms", { method: "POST" });
+      const room = await response.json();
+      location.href = `/host?code=${room.code}`;
+    };
+
+    fetch("/api/leaderboard")
+      .then((r) => r.json())
+      .then((rows) => {
+        if (rows.length) $("fame-empty").classList.add("hidden");
+        renderLeaderboard($("fame"), rows.map((r) => ({
+          name: `${r.name} · ${r.wins} wins / ${r.games} games`,
+          score: `${r.total} pts`,
+        })));
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Render Blueprint: lets Render create the web service from this file.
+services:
+  - type: web
+    name: quizarena
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/leaderboard
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # Render asks you to paste the key; it is never stored in the repo
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
