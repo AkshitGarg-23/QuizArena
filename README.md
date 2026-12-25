@@ -1,5 +1,7 @@
 # QuizArena 🏆
 
+**🔗 Live demo: https://quizarena-6rt2.onrender.com** (free hosting: the first load after a quiet period can take up to a minute while the server wakes up)
+
 **AI-powered multiplayer quiz battles for the workplace.** One person hosts on a laptop or TV, everyone else joins from their phone's browser by scanning a QR code. Gemini writes fresh questions on any topic the team picks, so no two games are the same.
 
 Works for a **small team** (classic mode) and for the **whole office** (tournament mode, where the bottom half is knocked out after every question until one champion is left).
